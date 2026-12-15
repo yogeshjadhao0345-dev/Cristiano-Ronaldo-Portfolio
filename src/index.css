@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light Luxury Surfaces — Royal Alabaster & Champagne Pearl */
+  --color-obsidian: #FAF8F4;
+  --color-obsidian-elevated: #F3EFE6;
+  --color-obsidian-soft: #EBE4D5;
+  --color-alabaster: #FAF8F4;
+  --color-alabaster-soft: #F2EDE2;
+  --color-alabaster-card: #FFFFFF;
+
+  /* Ink & Hairline Dividers (WCAG AA+ on light surfaces) */
+  --color-ink-dark: #161922;
+  --color-ink-body: #3A4050;
+  --color-ink-muted: #5C6373;
+  --color-ivory-text: #161922;
+  --color-ivory-muted: #4C5364;
+  --color-line-light: rgba(22, 25, 34, 0.10);
+  --color-line-dark: rgba(150, 109, 29, 0.22);
+
+  /* Signature Palette Preserved — Ballon d'Or Gold & Seleção Crimson */
+  --color-gold-champ: #8F6719;
+  --color-gold-bright: #B48628;
+  --color-gold-tint: #F7F1E3;
+  --color-crimson: #9B1B30;
+  --color-crimson-bright: #B8223C;
+
+  /* Typography — Strict 2+1 Rule */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink-dark);
+    background-color: var(--color-alabaster);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
